@@ -1,0 +1,29 @@
+{
+  "name": "wallet-tracker",
+  "version": "1.0.0",
+  "description": "Beautiful web interface for tracking Solana wallet clusters with automatic funding/exit wallet detection",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "start:node": "npx serve .",
+    "dev": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "solana",
+    "wallet",
+    "tracker",
+    "blockchain",
+    "crypto",
+    "helius",
+    "telegram"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ianrob1/wallet-tracker.git"
+  },
+  "note": "This project uses React, React-DOM, and Babel from CDN (unpkg.com). No npm install required. Just open index.html in your browser or run 'npm start' for a local server."
+}

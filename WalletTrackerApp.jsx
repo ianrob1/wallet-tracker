@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { Search, Wallet, TrendingUp, TrendingDown, AlertCircle, Plus, X, RefreshCw, Eye, Trash2 } from 'lucide-react';
+const { useState, useEffect } = React;
 
 const WalletTrackerApp = () => {
   const [activeTab, setActiveTab] = useState('analyze');
@@ -192,8 +191,8 @@ Net Flow: ${(result.totalFunded - result.totalExits).toFixed(2)} SOL
       <div className="bg-gray-900 rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-bold text-white">API Configuration</h2>
-          <button onClick={() => setShowConfig(false)} className="text-gray-400 hover:text-white">
-            <X size={24} />
+          <button onClick={() => setShowConfig(false)} className="text-gray-400 hover:text-white text-2xl">
+            ✕
           </button>
         </div>
         
@@ -361,12 +360,12 @@ Net Flow: ${(result.totalFunded - result.totalExits).toFixed(2)} SOL
                 >
                   {loading ? (
                     <>
-                      <RefreshCw className="animate-spin" size={20} />
+                      <span className="inline-block animate-spin">⟳</span>
                       Analyzing...
                     </>
                   ) : (
                     <>
-                      <Search size={20} />
+                      🔍
                       Analyze Wallet
                     </>
                   )}
@@ -425,7 +424,7 @@ Net Flow: ${(result.totalFunded - result.totalExits).toFixed(2)} SOL
                 {/* Funding Wallets */}
                 <div className="mb-6">
                   <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                    <TrendingUp className="text-green-400" size={20} />
+                    <span className="text-green-400">📈</span>
                     Top Funding Sources
                   </h3>
                   <div className="space-y-2">
@@ -439,8 +438,7 @@ Net Flow: ${(result.totalFunded - result.totalExits).toFixed(2)} SOL
                           onClick={() => addToMonitoring(wallet[0], `${analysisResult.clusterName}-Funding${i+1}`)}
                           className="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm flex items-center gap-1"
                         >
-                          <Eye size={16} />
-                          Monitor
+                          👁️ Monitor
                         </button>
                       </div>
                     ))}
@@ -450,7 +448,7 @@ Net Flow: ${(result.totalFunded - result.totalExits).toFixed(2)} SOL
                 {/* Exit Wallets */}
                 <div>
                   <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                    <TrendingDown className="text-red-400" size={20} />
+                    <span className="text-red-400">📉</span>
                     Top Exit Wallets
                   </h3>
                   <div className="space-y-2">
@@ -464,8 +462,7 @@ Net Flow: ${(result.totalFunded - result.totalExits).toFixed(2)} SOL
                           onClick={() => addToMonitoring(wallet[0], `${analysisResult.clusterName}-Exit${i+1}`)}
                           className="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm flex items-center gap-1"
                         >
-                          <Eye size={16} />
-                          Monitor
+                          👁️ Monitor
                         </button>
                       </div>
                     ))}
@@ -484,7 +481,7 @@ Net Flow: ${(result.totalFunded - result.totalExits).toFixed(2)} SOL
               
               {trackedWallets.length === 0 ? (
                 <div className="text-center py-12 text-gray-400">
-                  <Wallet size={48} className="mx-auto mb-4 opacity-50" />
+                  <div className="text-5xl mb-4 opacity-50">💰</div>
                   <p>No clusters tracked yet</p>
                   <p className="text-sm mt-2">Analyze a wallet to get started</p>
                 </div>
@@ -541,7 +538,7 @@ Net Flow: ${(result.totalFunded - result.totalExits).toFixed(2)} SOL
               
               {monitoredWallets.length === 0 ? (
                 <div className="text-center py-12 text-gray-400">
-                  <Eye size={48} className="mx-auto mb-4 opacity-50" />
+                  <div className="text-5xl mb-4 opacity-50">👁️</div>
                   <p>No wallets being monitored</p>
                   <p className="text-sm mt-2">Add wallets from the analysis results</p>
                 </div>
@@ -569,7 +566,7 @@ Net Flow: ${(result.totalFunded - result.totalExits).toFixed(2)} SOL
                           onClick={() => removeFromMonitoring(wallet.address)}
                           className="bg-red-600 hover:bg-red-700 px-3 py-2 rounded text-sm flex items-center gap-1"
                         >
-                          <Trash2 size={16} />
+                          🗑️
                         </button>
                       </div>
                     </div>
@@ -580,7 +577,7 @@ Net Flow: ${(result.totalFunded - result.totalExits).toFixed(2)} SOL
             
             <div className="bg-blue-900 bg-opacity-30 border border-blue-700 rounded-lg p-4">
               <div className="flex items-start gap-3">
-                <AlertCircle className="text-blue-400 flex-shrink-0 mt-1" size={20} />
+                <span className="text-blue-400 text-xl flex-shrink-0 mt-1">ℹ️</span>
                 <div className="text-sm">
                   <p className="font-semibold text-blue-400 mb-1">Monitoring Note</p>
                   <p className="text-gray-300">
